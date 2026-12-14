@@ -1,0 +1,1701 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بحثي — نافذة المشروع والمناهج</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --g: #0f766e;
+      --g2: #14b8a6;
+      --bg: #f1f7f6;
+      --c: #fff;
+      --t: #16302d;
+      --m: #5b7470;
+      --b: #d5e5e2;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e1716;
+        --c: #16231f;
+        --t: #e8f3f1;
+        --m: #9bb5b0;
+        --b: #26403b;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(20, 184, 166, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(15, 118, 110, 0.12), transparent 40%),
+        var(--bg);
+      color: var(--t);
+      margin: 0;
+      line-height: 1.9;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    nav {
+      background: linear-gradient(135deg, var(--g), var(--g2));
+      color: #fff;
+      padding: 11px 22px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 6px 20px rgba(15, 118, 110, 0.22);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    nav b {
+      font-size: 1.3rem;
+      margin-inline-end: auto;
+      cursor: pointer;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      padding: 4px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-size: 0.95rem;
+    }
+    nav a:hover, nav a.active {
+      background: rgba(255, 255, 255, 0.22);
+    }
+    .pill {
+      background: #fff;
+      color: var(--g);
+      padding: 2px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+    main {
+      max-width: 820px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 14px;
+      flex: 1;
+    }
+    .hero {
+      text-align: center;
+      padding: 20px 8px 10px;
+    }
+    .hero h1 {
+      font-size: 2rem;
+      margin: 0;
+      font-weight: 800;
+    }
+    .hero p {
+      color: var(--m);
+      margin: 6px 0;
+    }
+    .steps {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 14px 0;
+    }
+    .steps span {
+      background: var(--c);
+      border: 1px solid var(--b);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .card {
+      background: var(--c);
+      border: 1px solid var(--b);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 28px #0f766e14;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      inset-inline: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--g), var(--g2));
+      opacity: 0.85;
+    }
+    label {
+      font-weight: 600;
+      display: block;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      margin: 5px 0 14px;
+      border: 1.5px solid var(--b);
+      border-radius: 12px;
+      font: inherit;
+      background: var(--bg);
+      color: var(--t);
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 0;
+      border-color: var(--g2);
+      box-shadow: 0 0 0 4px #14b8a62e;
+    }
+    input[type=checkbox] {
+      width: auto;
+      margin-inline-end: 8px;
+      transform: scale(1.15);
+      cursor: pointer;
+    }
+    button, .btn {
+      background: linear-gradient(135deg, var(--g), var(--g2));
+      color: #fff;
+      border: 0;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.22);
+      transition: transform 0.14s, opacity 0.2s, box-shadow 0.2s;
+    }
+    button:hover:not(:disabled), .btn:hover {
+      opacity: 0.96;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(15, 118, 110, 0.28);
+    }
+    button:active:not(:disabled), .btn:active {
+      transform: translateY(1px) scale(0.98);
+    }
+    button:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+    .btn-outline {
+      background: var(--c);
+      color: var(--g);
+      border: 1.5px solid var(--g);
+      box-shadow: none;
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: rgba(20, 184, 166, 0.1);
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.12);
+    }
+    .msg {
+      background: #fff7d6;
+      color: #5a4500;
+      border: 1px solid #f5e193;
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 14px;
+    }
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.65rem; }
+    }
+    .paper {
+      line-height: 2.1;
+    }
+    .paper.ltr-doc {
+      direction: ltr;
+      text-align: left;
+      font-family: Georgia, 'Times New Roman', serif;
+    }
+    .paper.ltr-doc table,
+    .paper.ltr-doc th,
+    .paper.ltr-doc td {
+      text-align: left;
+    }
+    .paper h1, .paper h2, .paper h3 {
+      color: var(--g);
+    }
+    .paper a {
+      color: var(--g);
+    }
+    .paper table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+    }
+    .paper th, .paper td {
+      border: 1px solid var(--b);
+      padding: 8px 12px;
+      text-align: right;
+    }
+    .cover-box {
+      border: 2px solid var(--b);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 20px;
+      background: var(--bg);
+      text-align: center;
+    }
+    .proj-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .proj-link {
+      color: var(--g);
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      font-size: 1.05rem;
+    }
+    .proj-link:hover {
+      text-decoration: underline;
+    }
+    .book-badge {
+      display: inline-block;
+      background: var(--bg);
+      border: 1px solid var(--b);
+      color: var(--g);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .ethics-note {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1.5px solid #6ee7b7;
+      border-radius: 12px;
+      padding: 13px 16px;
+      margin: 14px 0;
+      font-size: 0.94rem;
+      line-height: 1.8;
+    }
+    .member-box {
+      background: var(--bg);
+      border: 1px solid var(--b);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .member-box input,
+    .member-box textarea {
+      background: var(--c);
+      margin-bottom: 8px;
+    }
+    .member-box textarea:last-child {
+      margin-bottom: 0;
+    }
+    @media (prefers-color-scheme: dark) {
+      .ethics-note {
+        background: #0d2b24;
+        color: #a7f3d0;
+        border-color: #10b981;
+      }
+    }
+    .pages-wrap { display: flex; flex-direction: column; gap: 18px; margin-bottom: 18px; }
+    .page {
+      background: var(--c);
+      border: 1px solid var(--b);
+      border-radius: 14px;
+      padding: 32px 30px 20px;
+      min-height: 560px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 28px #0f766e14;
+      position: relative;
+    }
+    .page-body { flex: 1; }
+    .page-body h2 { margin-top: 0; }
+    .page-num {
+      text-align: center;
+      color: var(--m);
+      font-size: 0.85rem;
+      border-top: 1px dashed var(--b);
+      margin-top: 16px;
+      padding-top: 8px;
+    }
+    .page-tag {
+      position: absolute;
+      top: 8px;
+      inset-inline-start: 12px;
+      font-size: 0.75rem;
+      color: var(--m);
+    }
+    .pages-hint { color: var(--m); font-size: 0.85rem; margin: -8px 0 14px; }
+    @media print {
+      .page { break-after: page; page-break-after: always; border: 0; box-shadow: none; min-height: 0; padding: 0; border-radius: 0; }
+      .page:last-child { break-after: auto; page-break-after: auto; }
+      .page-tag { display: none; }
+      .pages-wrap { gap: 0; }
+      @page {
+        size: A4;
+        margin: 18mm 16mm 18mm 16mm;
+      }
+      nav, .noprint { display: none !important; }
+      .card { box-shadow: none; border: 0; }
+    }
+  </style>
+</head>
+<body>
+  <nav id="navbar"></nav>
+  <main id="app-main"></main>
+  <footer class="noprint" style="text-align:center;padding:18px 14px;color:var(--m);font-size:0.9rem;border-top:1px solid var(--b);background:var(--c)">
+    <div>من نحن · سياسة الخصوصية · شروط الاستخدام</div>
+    <div style="margin-top:4px;font-size:0.84rem">زيادة عدد المستخدمين والزيارات تعزز الدخل بعد تفعيل الإعلانات، بينما يعتمد قبول الربح لأول مرة على جودة المحتوى واستيفاء سياسات الشبكة الإعلانية.</div>
+  </footer>
+  <script>
+    const STORAGE_KEY = "bahsi_window_v1";
+    let audioCtx = null;
+
+    function playClickSound(kind = "click") {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const gain = audioCtx.createGain();
+
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(1650, now);
+
+        if (kind === "success") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.16);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.16, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.23);
+        } else {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(340, now + 0.085);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.145, now + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.095);
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.1);
+        }
+      } catch (e) {}
+    }
+
+    document.addEventListener("pointerdown", function (ev) {
+      const target = ev.target && ev.target.closest ? ev.target.closest("button, .btn, nav a, .proj-link") : null;
+      if (target) {
+        const isGenerate = target.id === "gen-btn" || target.type === "submit";
+        playClickSound(isGenerate ? "success" : "click");
+      }
+    }, true);
+
+    const CURRICULUM_BOOKS = [
+      {
+        subject: "برمجة",
+        title: "البرمجة والذكاء الاصطناعي — الصف الثاني بكالوريا (الجزء الأول)",
+        publisher: "وزارة التربية والتعليم والتعليم الفني — جمهورية مصر العربية (طبعة 2026)",
+        units: [
+          "الفصل الأول: قانون مور، التحولات الخمسة، AI والتعلم الآلي ML والتعلم العميق DL والشبكات العصبية ANN والذكاء الاصطناعي التوليدي GenAI مع خطر الهلوسة.",
+          "الفصل الأول (التطبيقات والأخلاقيات): التشخيص الطبي، الصيانة التنبؤية، الزراعة، الصندوق الأسود، التحيز الخوارزمي، XAI، والمبادئ الأربعة (العدالة، الشفافية، الخصوصية، المساءلة).",
+          "الفصل الثاني: HTTPS ومصافحة TLS، التشفير المتماثل وغير المتماثل، المصادقة 2FA/MFA، Firewall، VPN، DMZ، Defense in Depth، Zero Trust، وإدارة الحوادث.",
+          "الفصل الثالث والرابع: بنية الويب ثلاثية الطبقات (Frontend, Backend, Database)، HTTP/HTTPS، GET/POST، رموز الحالة 200/404/500، API وJSON، وتجربة المستخدم UX."
+        ]
+      },
+      {
+        subject: "تاريخ",
+        title: "التاريخ — الحضارة المصرية والإسلامية والتاريخ الحديث والمعاصر (البكالوريا المصرية)",
+        publisher: "وزارة التربية والتعليم والتعليم الفني — جمهورية مصر العربية (طبعة 2026)",
+        units: [
+          "الوحدة الأولى والثانية: المصادر الأولية والثانوية، ودور نهر النيل والموقع الجغرافي في بناء حضارة مصر القديمة.",
+          "الوحدة الثالثة والرابعة: إسهامات الحضارة الإسلامية في العلوم والإدارة، وتاريخ مصر الحديث وبناء الدولة والحركات الوطنية."
+        ]
+      },
+      {
+        subject: "عربي",
+        title: "اللغة العربية — الأدب والبلاغة والنحو والنصوص والقراءة المتحررة (البكالوريا المصرية)",
+        publisher: "وزارة التربية والتعليم والتعليم الفني — جمهورية مصر العربية (طبعة 2026)",
+        units: [
+          "البلاغة والنحو والإملاء: علم البيان والبديع والمعاني، الإعراب والبناء، الهمزات وعلامات الترقيم لخدمة وضوح الفكر.",
+          "الأدب والقراءة المتحررة: تطور الشعر والنثر والمقال العلمي، وتحليل النصوص بأسلوب عربي رصين."
+        ]
+      },
+      {
+        subject: "إنجليزي",
+        title: "English Language — Egyptian Baccalaureate Curriculum (2026 Edition)",
+        publisher: "Ministry of Education and Technical Education — Arab Republic of Egypt (2026)",
+        units: [
+          "Reading & Writing: Critical reading, thesis statements, structured paragraphs, and evidence-backed arguments.",
+          "Grammar & Vocabulary: Verb tenses, conditionals, passive voice, relative clauses, and academic vocabulary."
+        ]
+      },
+      {
+        subject: "رياضيات",
+        title: "الرياضيات — الجبر والتفاضل والتكامل وحساب المثلثات والهندسة والاحتمالات (البكالوريا المصرية)",
+        publisher: "وزارة التربية والتعليم والتعليم الفني — جمهورية مصر العربية (طبعة 2026)",
+        units: [
+          "الجبر والتفاضل والتكامل: الدوال والمتتابعات، النهايات والاشتقاق، والتكامل وحساب المساحات والحجوم.",
+          "الهندسة والاحتمالات: المتجهات والهندسة الفراغية، الاحتمال الشرطي، التوزيع الطبيعي، وتحليل البيانات."
+        ]
+      },
+      {
+        subject: "فيزياء",
+        title: "الفيزياء — الميكانيكا والموائع والحرارة والكهربية والمغناطيسية والفيزياء الحديثة (البكالوريا المصرية)",
+        publisher: "وزارة التربية والتعليم والتعليم الفني — جمهورية مصر العربية (طبعة 2026)",
+        units: [
+          "الميكانيكا والموائع والموجات: قوانين نيوتن، الشغل والطاقة، الضغط والسريان، والحركة الموجية والضوء.",
+          "الكهربية والفيزياء الحديثة: قانون أوم وكيرشوف، الحث الكهرومغناطيسي، الليزر، وأشباه الموصلات."
+        ]
+      },
+      {
+        subject: "كيمياء",
+        title: "الكيمياء — البنية الذرية والروابط والتفاعلات والكيمياء الحرارية والكهربية والعضوية (البكالوريا المصرية)",
+        publisher: "وزارة التربية والتعليم والتعليم الفني — جمهورية مصر العربية (طبعة 2026)",
+        units: [
+          "البنية الذرية والروابط والمحاليل: أعداد الكم، الروابط الكيميائية، المول، والأحماض والقواعد والاتزان الأيوني.",
+          "الحرارية والكهربية والعضوية: المحتوى الحراري، الخلايا الجلفانية والتحليلية، والهيدروكربونات ومشتقاتها."
+        ]
+      },
+      {
+        subject: "علم نفس",
+        title: "علم النفس والاجتماع — العمليات المعرفية والنمو والشخصية والظواهر الاجتماعية (البكالوريا المصرية)",
+        publisher: "وزارة التربية والتعليم والتعليم الفني — جمهورية مصر العربية (طبعة 2026)",
+        units: [
+          "علم النفس: مناهج البحث، الدوافع والانفعالات، الإدراك والذاكرة، نظريات التعلم، والشخصية.",
+          "علم الاجتماع: النظم الاجتماعية، التنشئة الاجتماعية، التغير الاجتماعي، والعمل الحر والتطوعي."
+        ]
+      },
+      {
+        subject: "لغة فرنسية",
+        title: "اللغة الفرنسية — منهج البكالوريا المصرية (طبعة 2026)",
+        publisher: "وزارة التربية والتعليم والتعليم الفني — جمهورية مصر العربية (طبعة 2026)",
+        units: [
+          "التواصل والقواعد: المواقف اليومية، الأزمنة، الضمائر الشخصية، النفي، والمقارنة.",
+          "الفهم والتعبير: قراءة الوثائق وصياغة النصوص المنظمة بلغة فرنسية سليمة."
+        ]
+      }
+    ];
+
+    const TOPIC_BANK = {
+      "تاريخ": [
+        {
+          title: "إلى أي مدى كان دور مصر أقوى في مساندة الدول التالية (ليبيا – تونس – الجزائر – المغرب – اليمن)؟",
+          angles: [
+            "دور مصر في تحرر ليبيا (الدعم العسكري والسياسي والإعلامي والدبلوماسي)",
+            "دور مصر في تحرر تونس (الدعم العسكري والسياسي والإعلامي والدبلوماسي)",
+            "دور مصر في تحرر الجزائر (الدعم العسكري والسياسي والإعلامي والدبلوماسي)",
+            "دور مصر في تحرر المغرب (الدعم العسكري والسياسي والإعلامي والدبلوماسي)",
+            "دور مصر في اليمن (الدعم العسكري والسياسي والإعلامي والدبلوماسي)"
+          ]
+        },
+        {
+          title: "أيٌّ مما يلي كان العامل الأقوى في خروج العدوان الثلاثي من مصر: المقاومة الشعبية أم التوازنات الدولية؟",
+          angles: [
+            "المقاومة الشعبية الميدانية والمسلحة (مدينة بورسعيد)",
+            "المقاومة في الإسماعيلية والسويس",
+            "أثر التوازنات الدولية في انسحاب العدوان الثلاثي",
+            "سلاح الإعلام والثقافة والمقاومة المعنوية",
+            "التلاحم بين الشعب والجيش المصري في مقاومة العدوان الثلاثي"
+          ]
+        },
+        {
+          title: "إلى أي مدى كانت بريطانيا وفرنسا ستقومان بإعادة قناة السويس إلى مصر بعد انتهاء فترة امتياز قناة السويس 1968 بناءً على مواقفهما في البلاد التالية: الهند وغانا وكينيا والجزائر وفيتنام؟",
+          angles: [
+            "الهند: الدوافع والأساليب والتقييم والاستنتاج",
+            "غانا: الدوافع والأساليب والتقييم والاستنتاج",
+            "كينيا: الدوافع والأساليب والتقييم والاستنتاج",
+            "الجزائر: الدوافع والأساليب والتقييم والاستنتاج",
+            "فيتنام: الدوافع والأساليب والتقييم والاستنتاج"
+          ]
+        },
+        {
+          title: "إلى أي مدى كان أحمس الأول هو صاحب الدور الرئيسي في طرد الهكسوس من مصر؟",
+          angles: [
+            "دخول الهكسوس مصر: التمهيد واختيار العاصمة أواريس",
+            "البدايات: دور الأجداد والآباء (سقنن رع)",
+            "دور كامس",
+            "دور المرأة (إياح حتب وأحمس نفرتاري)",
+            "معارك أحمس الحاسمة وتأمين الجبهة الجنوبية"
+          ]
+        },
+        {
+          title: "إلى أي مدى كان لمصر دور رئيسي في مواجهة المغول؟",
+          angles: [
+            "تداعيات سقوط بغداد والاستعداد المصري للمواجهة",
+            "معركة عين جالوت (1260م): العبقرية العسكرية والتكتيك الحربي",
+            "التعبئة الاقتصادية والشعبية ودعم الجبهة الداخلية",
+            "كيف أثرت الانقسامات داخل الإمبراطورية المغولية في قدرتها على مواصلة التوسع؟",
+            "تأمين حدود الشام وتصفية الخطر المغولي (عهد بيبرس وما بعده)"
+          ]
+        },
+        {
+          title: "إلى أي مدى أثرت ثورة 1919م على النواحي الاجتماعية في المجتمع المصري؟",
+          angles: [
+            "أوضاع المجتمع المصري قبل ثورة 1919م",
+            "المرأة المصرية والتغير في مكانتها مجتمعيًا",
+            "مشاركة مختلف فئات المجتمع المصري في الثورة وتعزيز روح الوحدة الوطنية",
+            "الثورة الثقافية والفنية ودورها في تغير السلوك والمفاهيم",
+            "أثر الثورة في الوحدة الوطنية والمواطنة والهوية المصرية"
+          ]
+        },
+        {
+          title: "إلى أي مدى أثرت ثورة 1952م على النواحي الاجتماعية في المجتمع المصري؟",
+          angles: [
+            "دراسة الأوضاع الاجتماعية في الريف المصري قبل 1952م",
+            "مجانية التعليم وتكافؤ الفرص",
+            "الطبقة العاملة والحقوق العمالية",
+            "تمكين المرأة والخدمات الصحية والرعاية الاجتماعية",
+            "قوانين الإصلاح الزراعي وأثرها على تغيير الأوضاع الاجتماعية للفلاحين"
+          ]
+        },
+        {
+          title: "إلى أي مدى كان للإرادة الشعبية دور في مواجهة الاحتلال البريطاني؟",
+          angles: [
+            "أحوال مصر قبيل الاحتلال البريطاني",
+            "المقاومة الشعبية المبكرة والوعي القومي (1882م – 1914م)",
+            "الوحدة الوطنية وثورة 1919م",
+            "المقاومة الاقتصادية",
+            "الكفاح المسلح وكتائب الفدائيين في القناة (1945م – 1956م)"
+          ]
+        },
+        {
+          title: "إلى أي مدى أثرت الحرب العالمية الأولى على مصر؟",
+          angles: [
+            "أحوال المجتمع المصري الاجتماعية قبيل الحرب العالمية الأولى",
+            "التحولات السياسية وإعلان الحماية البريطانية (1914م)",
+            "التأثيرات على الحياة الاقتصادية في مصر",
+            "التأثيرات العسكرية",
+            "إلى أي مدى ساهمت أشكال المقاومة الشعبية ضد الإنجليز في تغيير السياسة البريطانية تجاه مصر بعد الحرب العالمية الأولى؟"
+          ]
+        },
+        {
+          title: "إلى أي مدى تلاحم الشعب والجيش لاسترداد الأراضي المصرية من عام 1967م وحتى 1989م؟",
+          angles: [
+            "إعادة البناء وصمود الجبهة الداخلية وحرب الاستنزاف (1967 – 1971م)",
+            "المقاومة الشعبية في حرب أكتوبر (1973م)",
+            "دور وسائل الإعلام في التعبئة المعنوية للشعب (1967 – 1973م)",
+            "الدور الدبلوماسي: مفاوضات السلام وعودة طابا لمصر (1989م)",
+            "الدروس المستفادة من تجربة الـ 22 عامًا (1967 – 1989م) في تأمين الأمن القومي للوطن"
+          ]
+        }
+      ],
+      "برمجة": [
+        {
+          title: "الأمن السيبراني وحماية تطبيقات الويب: كيف تحمي بروتوكولات HTTPS والتشفير والمصادقة المتعددة بيانات المستخدمين؟",
+          angles: [
+            "آلية عمل HTTPS ومصافحة TLS وتأمين الاتصال بين المتصفح والخادم",
+            "الفرق بين التشفير المتماثل وغير المتماثل واستخداماتهما في حماية البيانات",
+            "دور المصادقة الثنائية ومتعددة العوامل (2FA/MFA) في منع اختراق الحسابات",
+            "معمارية الدفاع في العمق (Firewall, VPN, DMZ, Zero Trust)",
+            "إدارة الحوادث السيبرانية وأفضل الممارسات لحماية تطبيقات الويب"
+          ]
+        },
+        {
+          title: "الذكاء الاصطناعي التوليدي والتعلم العميق: الفرص التطبيقية ومخاطر الهلوسة والتحيز الخوارزمي",
+          angles: [
+            "العلاقة بين الذكاء الاصطناعي AI والتعلم الآلي ML والتعلم العميق DL والشبكات العصبية",
+            "تطبيقات الذكاء الاصطناعي في التشخيص الطبي والصيانة التنبؤية والزراعة",
+            "مشكلة الهلوسة في الذكاء الاصطناعي التوليدي (GenAI) وسبل التحقق من المخرجات",
+            "الصندوق الأسود والتحيز الخوارزمي وأهمية الذكاء الاصطناعي القابل للتفسير (XAI)",
+            "المبادئ الأخلاقية الأربعة: العدالة، الشفافية، الخصوصية، والمساءلة"
+          ]
+        },
+        {
+          title: "بنية تطبيقات الويب ثلاثية الطبقات وتكامل واجهات برمجة التطبيقات (API & JSON) لتحسين تجربة المستخدم",
+          angles: [
+            "مكونات بنية الويب ثلاثية الطبقات (Frontend, Backend, Database) وتكاملها",
+            "بروتوكول HTTP/HTTPS والفرق بين طلبات GET وPOST",
+            "دلالات رموز حالة الاستجابة (200, 404, 500) في تشخيص أعطال الويب",
+            "دور واجهات برمجة التطبيقات (API) وصيغة JSON في تبادل البيانات",
+            "مبادئ تصميم تجربة المستخدم (UX) وسهولة الوصول في المواقع التعليمية"
+          ]
+        }
+      ],
+      "كيمياء": [
+        { title: "كيف يمكن استخدام المحتوى الحراري (الإنثالبي) وقانون هس في تقييم كفاءة أنواع الوقود المختلفة؟" },
+        { title: "دور الكيمياء الخضراء في تحويل المخلفات الزراعية إلى وقود حيوي أو مواد صديقة للبيئة." },
+        { title: "تحلية وتنقية المياه باستخدام المواد الكيميائية والمرشحات الحديثة وأثرها على جودة المياه." },
+        { title: "تطبيقات المحاليل المنظمة (Buffer Solutions) في ضبط الأس الهيدروجيني في الصناعة والطب." },
+        { title: "كيف يؤثر حاصل الإذابة على ترسيب الأملاح وإذابتها في التطبيقات العملية؟" },
+        { title: "العوامل المؤثرة على سرعة التفاعلات الكيميائية ودور العوامل الحفازة في الصناعة." },
+        { title: "الكيمياء وراء صناعة الأسمدة وتأثيرها على خصوبة التربة والبيئة." },
+        { title: "البوليمرات والبلاستيك: بين الاستخدام اليومي الواسع وتحديات إعادة التدوير." },
+        { title: "كيمياء حفظ الأغذية ودور المواد الحافظة والتركيز ودرجة الحرارة في إبطاء فساد الطعام." }
+      ],
+      "رياضيات": [
+        { title: "توظيف معادلات المستقيمات والدوائر في النمذجة الرياضية لتحديد المواقع المثلى لأبراج الاتصالات وتحسين التغطية الجغرافية." },
+        { title: "استخدام المقادير الكسرية وكثيرات الحدود لبناء نموذج رياضي وتحليل أثر حجم البيانات الإضافية على كفاءة نقل البيانات في الشبكات الرقمية." },
+        { title: "النمذجة الرياضية للنمو السكاني أو انتشار الظواهر باستخدام الدوال الأسية واللوغاريتمية." },
+        { title: "تحسين استهلاك الطاقة أو تكلفة الإنتاج باستخدام الدوال التربيعية ونقاط النهايات العظمى والصغرى." },
+        { title: "تطبيقات الاحتمالات والإحصاء في تقييم المخاطر وتحليل بيانات استطلاعات الرأي أو الظواهر اليومية." },
+        { title: "استخدام الهندسة التحليلية وحساب المثلثات في تصميم المسارات أو حساب الارتفاعات والمسافات غير المباشرة." }
+      ],
+      "فيزياء": [
+        { title: "المشية الاصطناعية وعزم القوة: دراسة تأثير طول ذراع القوة وموضع القدم وكتلتها على كفاءة الحركة والتأرجح." },
+        { title: "اتزان الأجسام والمنصات المائلة: قياس زاوية الميل الحرجة للانقلاب ودراسة مركز الثقل واحتكاك المفصل على نموذج جسم." },
+        { title: "اضمحلال سعة الاهتزازات: تتبع نقص سعة الاهتزاز مع الزمن وحساب عدد الاهتزازات اللازمة لوصول السعة إلى النصف بتأثير الاحتكاك." },
+        { title: "الرافعات والديناميكا في الحياة اليومية: مقارنة كفاءة الرافعات باختلاف نقطة الارتكاز وموضع القوة والمقاومة." },
+        { title: "تطبيقات الاتزان الميكانيكي في الهياكل البسيطة: تحليل القوى والعزوم المؤثرة على جسم متزن عمليًا أو بنموذج مبسط." }
+      ],
+      "لغة فرنسية": [
+        { title: "La météo change notre journée (كيف يغيّر الطقس يومنا وتأثير الأحوال الجوية على الأنشطة اليومية)، مع إعداد journal météo داخل الفصل كمخرج نهائي." },
+        { title: "École verte, planète propre (مدرسة خضراء وكوكب نظيف): تقليل البلاستيك في الفصل والوعي البيئي، مع إعداد ميثاق بيئي للمخلفات." },
+        { title: "Déconnecter pour mieux vivre (فصل الشاشات لنعيش بشكل أفضل): تقليل استخدام الهاتف مساءً وزيادة الطاقة صباحًا، ومقارنة مواعيد النوم والاستيقاظ." },
+        { title: "Mon avenir / Mon futur métier (مستقبلي ومهنتي): استكشاف المهن المستقبلية للطلاب، مع إعداد cinq fiches métiers (بطاقات تعريفية لخمس مهن)." }
+      ],
+      "عربي": [
+        { title: "استثمار الأساليب البلاغية والبيانية في الخطاب الإعلامي الرقمي وأثره على الرأي العام والوعي النقدي." },
+        { title: "دور الأدب الوطني والشعر العربي الحديث في تعزيز الهوية والانتماء ومواجهة التحديات المجتمعية." },
+        { title: "أثر السلامة اللغوية والنحوية وعلامات الترقيم في وضوح الكتابة العلمية والبحثية." }
+      ],
+      "إنجليزي": [
+        { title: "What Makes a Good Friend, and How Can We Show Real Friendship at School?" },
+        { title: "The Impact of Digital Technology and Social Media on Students' Study Habits and Mental Focus." },
+        { title: "Youth Volunteering and Environmental Sustainability: Practical Actions for a Greener School." }
+      ],
+      "علم نفس": [
+        { title: "أثر العمليات المعرفية والانتباه والذاكرة واستراتيجيات التعلم في تحسين التحصيل الدراسي لطلاب المرحلة الثانوية." },
+        { title: "دور التنشئة الاجتماعية والعمل التطوعي والعمل الحر في بناء شخصية الطالب وتنمية المسؤولية المجتمعية." },
+        { title: "الضغوط النفسية والدوافع والانفعالات وكيفية إدارتها بطرق علمية إيجابية لدى الشباب." }
+      ]
+    };
+
+    function getProfile() {
+      const base = { names: [], students: [], group: "", teacher: "", school: "", teachers: [], schools: [] };
+      const u = getCurrentUser();
+      if (!u || !state.profiles || !state.profiles[u.id]) return base;
+      return Object.assign(base, state.profiles[u.id]);
+    }
+
+    function rememberProfile(data) {
+      const u = getCurrentUser();
+      if (!u) return;
+      if (!state.profiles) state.profiles = {};
+      const p = getProfile();
+      const isFallback = n => /^(طالب|Student) ?\d*$/.test(n);
+      const addUnique = (arr, val) => {
+        const v = String(val || "").trim();
+        if (v && !arr.includes(v)) arr.push(v);
+      };
+      p.students = data.members.map(m => (isFallback(m.name) ? "" : m.name));
+      data.members.forEach(m => { if (!isFallback(m.name)) addUnique(p.names, m.name); });
+      p.group = data.groupName && data.groupName !== "مجموعة البحث" ? data.groupName : p.group;
+      p.teacher = data.teacher || "";
+      p.school = data.school || "";
+      addUnique(p.teachers, data.teacher);
+      addUnique(p.schools, data.school);
+      state.profiles[u.id] = p;
+      saveState();
+    }
+
+    function clearSavedNames() {
+      const u = getCurrentUser();
+      if (!u || !state.profiles) return;
+      delete state.profiles[u.id];
+      saveState();
+      navigate("home", null, "تم مسح الأسماء والبيانات المحفوظة.");
+    }
+
+    const DEFAULT_STATE = {
+      users: [],
+      projects: [],
+      profiles: {},
+      currentUserId: null
+    };
+
+    let state = loadState();
+    let currentRoute = "register";
+    let currentProjectId = null;
+    let flashMsg = "";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.users)) {
+            const validUsers = parsed.users
+              .filter(u => u && typeof u.username === "string" && typeof u.pw === "string")
+              .map((u, idx) => ({
+                id: u.id || (idx + 1),
+                username: u.username,
+                pw: u.pw
+              }));
+            const projects = Array.isArray(parsed.projects)
+              ? parsed.projects.filter(p => p && p.id && p.data && p.data.topic)
+              : [];
+            const currentUserId = validUsers.some(u => u.id === parsed.currentUserId)
+              ? parsed.currentUserId
+              : null;
+            return {
+              users: validUsers,
+              projects: projects,
+              profiles: (parsed.profiles && typeof parsed.profiles === "object") ? parsed.profiles : {},
+              currentUserId: currentUserId
+            };
+          }
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function getCurrentUser() {
+      if (!state.currentUserId) return null;
+      return state.users.find(u => u.id === state.currentUserId) || null;
+    }
+
+    function normalizePhone(raw) {
+      const arabicMap = { "٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6","٧":"7","٨":"8","٩":"9" };
+      return String(raw || "").trim().replace(/[٠-٩]/g, d => arabicMap[d]).replace(/\s+/g, "");
+    }
+
+    function validPhone(phone) {
+      return /^01[0125]\d{8}$/.test(phone);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function navigate(route, projId = null, msg = "") {
+      const allowedRoutes = ["login", "register", "home", "books", "project", "projects"];
+      currentRoute = allowedRoutes.includes(route) ? route : "home";
+      if (projId !== null) {
+        currentProjectId = projId;
+      } else if (currentRoute !== "project") {
+        currentProjectId = null;
+      }
+      flashMsg = msg;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      render();
+    }
+
+    function renderNavbar() {
+      const nav = document.getElementById("navbar");
+      if (!nav) return;
+      const u = getCurrentUser();
+      if (!u) {
+        nav.innerHTML = `<b onclick="navigate('login')">📚 بحثي</b>`;
+        return;
+      }
+
+      nav.innerHTML = `
+        <b onclick="navigate('home')">📚 بحثي</b>
+        <span class="pill">✨ مجاني للجميع</span>
+        <a class="${currentRoute === 'home' ? 'active' : ''}" onclick="navigate('home')">مشروع جديد</a>
+        <a class="${currentRoute === 'books' ? 'active' : ''}" onclick="navigate('books')">الكتب (${CURRICULUM_BOOKS.length})</a>
+        <a class="${currentRoute === 'projects' ? 'active' : ''}" onclick="navigate('projects')">مشاريعي</a>
+        <a onclick="handleLogout()">خروج (${escapeHtml(u.username)})</a>
+      `;
+    }
+
+    function renderBooksCatalog() {
+      return `
+        <div class="hero">
+          <h1>📚 قاعدة بيانات كتب البكالوريا المصرية</h1>
+          <p>الكتب المعتمدة المخزنة للمواد الدراسية (${CURRICULUM_BOOKS.length} كتب)</p>
+        </div>
+        ${CURRICULUM_BOOKS.map(book => `
+          <div class="card">
+            <span class="book-badge">المادة: ${escapeHtml(book.subject)}</span>
+            <h3 style="margin:4px 0 6px;color:var(--g)">${escapeHtml(book.title)}</h3>
+            <p style="margin:0 0 10px;color:var(--m);font-size:0.92rem">${escapeHtml(book.publisher)}</p>
+            <ul style="margin:0;padding-inline-start:20px">
+              ${book.units.map(u => `<li>${escapeHtml(u)}</li>`).join("")}
+            </ul>
+          </div>
+        `).join("")}
+      `;
+    }
+
+    function renderAuth(isRegister) {
+      const title = isRegister ? "حساب جديد برقم الهاتف" : "تسجيل الدخول";
+      return `
+        <div class="hero">
+          <h1>بحثك جاهز في دقائق ✨</h1>
+          <p>مسودة منظمة (3000 – 5000 كلمة) بدون تكرار، مبنية على كتب البكالوريا المصرية وGemini API</p>
+          <div class="steps">
+            <span>١ سجّل برقم هاتفك</span>
+            <span>٢ اختر الموضوع والفريق</span>
+            <span>٣ تحمّل Word</span>
+          </div>
+        </div>
+        <div class="card">
+          <h2>${title}</h2>
+          <form onsubmit="handleAuthSubmit(event, ${isRegister})">
+            <label>رقم الهاتف (11 رقم)</label>
+            <input id="auth-phone" type="tel" dir="ltr" style="text-align:right" maxlength="11" placeholder="01012345678" required>
+            <label>كلمة المرور (8 أحرف على الأقل)</label>
+            <input id="auth-pw" type="password" minlength="8" placeholder="••••••••" required>
+            <button type="submit">${title}</button>
+          </form>
+          <p style="margin-top:14px">
+            ${isRegister
+              ? `<a href="#" onclick="event.preventDefault();navigate('login')">عندي حساب — تسجيل الدخول</a>`
+              : `<a href="#" onclick="event.preventDefault();navigate('register')">إنشاء حساب جديد برقم الهاتف</a>`}
+          </p>
+          ${isRegister ? `<p style="color:var(--m);font-size:0.95rem">✨ إنشاء المشاريع البحثية مجاني بالكامل وغير محدود لجميع المستخدمين.</p>` : ""}
+        </div>
+      `;
+    }
+
+    function handleAuthSubmit(e, isRegister) {
+      e.preventDefault();
+      const phone = normalizePhone(document.getElementById("auth-phone").value);
+      const pw = document.getElementById("auth-pw").value;
+
+      if (!validPhone(phone)) {
+        flashMsg = "يرجى إدخال رقم هاتف مصري صحيح مكون من 11 رقمًا (يبدأ بـ 010 أو 011 أو 012 أو 015)";
+        render();
+        return;
+      }
+      if (pw.length < 8) {
+        flashMsg = "كلمة المرور يجب أن تكون 8 أحرف أو أرقام على الأقل";
+        render();
+        return;
+      }
+
+      if (isRegister) {
+        if (state.users.some(u => u.username === phone)) {
+          flashMsg = "رقم الهاتف مسجل بالفعل، يمكنك تسجيل الدخول مباشرة";
+          render();
+          return;
+        }
+        const newUser = {
+          id: Date.now(),
+          username: phone,
+          pw: pw
+        };
+        state.users.push(newUser);
+        state.currentUserId = newUser.id;
+        saveState();
+        navigate("home", null, "🎉 تم إنشاء حسابك بنجاح! يمكنك الآن إنشاء مشاريع بحثية مجانية بالكامل.");
+      } else {
+        const user = state.users.find(u => u.username === phone && u.pw === pw);
+        if (!user) {
+          flashMsg = "رقم الهاتف أو كلمة المرور غير صحيحة";
+          render();
+          return;
+        }
+        state.currentUserId = user.id;
+        saveState();
+        navigate("home");
+      }
+    }
+
+    function handleLogout() {
+      state.currentUserId = null;
+      currentProjectId = null;
+      saveState();
+      navigate("register");
+    }
+
+    function renderForm() {
+      const prof = getProfile();
+      return `
+        <div class="hero">
+          <h1>مشروع بحثي جديد</h1>
+          <p>اختر المادة وموضوع البحث، وسيقوم Gemini API بكتابة مسودة متكاملة (3000 – 5000 كلمة) بدون تكرار</p>
+        </div>
+        <div class="card">
+          <form onsubmit="handleGenerateSubmit(event)">
+            <p><span class="pill" style="background:var(--bg)">🎓 المنهج: البكالوريا المصرية (${CURRICULUM_BOOKS.length} كتب مخزنة) · 🤖 Gemini API</span></p>
+            <label>المادة</label>
+            <select id="f-subject" onchange="onSubjectChange()" required>
+              <optgroup label="المواد الأساسية">
+                <option value="تاريخ">تاريخ</option>
+                <option value="عربي">عربي</option>
+                <option value="إنجليزي">إنجليزي (English)</option>
+              </optgroup>
+              <optgroup label="مواد المسار">
+                <option value="برمجة">برمجة</option>
+                <option value="رياضيات">رياضيات</option>
+                <option value="فيزياء">فيزياء</option>
+                <option value="علم نفس">علم نفس</option>
+                <option value="لغة فرنسية">لغة فرنسية</option>
+                <option value="كيمياء">كيمياء</option>
+              </optgroup>
+            </select>
+            <label>اختر الموضوع من قايمة المشاريع</label>
+            <select id="f-topic-pick" onchange="onTopicPick()"></select>
+            <label>موضوع / سؤال البحث</label>
+            <textarea id="f-topic" rows="3" placeholder="مثال: موقف بريطانيا وفرنسا من إنهاء امتياز قناة السويس في ضوء سياساتهما الاستعمارية في آسيا وأفريقيا" required></textarea>
+            <label>اسم المجموعة *</label>
+            <input id="f-group" value="${escapeHtml(prof.group)}" placeholder="اكتب اسم المجموعة" required>
+            <label>عدد الأعضاء *</label>
+            <select id="f-members-count" onchange="renderMemberInputs(parseInt(this.value, 10))" required>
+              <option value="4">4</option>
+              <option value="5" selected>5</option>
+            </select>
+            <label>أسماء الطلاب *</label>
+            <div id="f-members-container">${buildMemberInputsHtml(5)}</div>
+            <datalist id="names-list">${prof.names.map(n => `<option value="${escapeHtml(n)}">`).join("")}</datalist>
+            <datalist id="teachers-list">${prof.teachers.map(n => `<option value="${escapeHtml(n)}">`).join("")}</datalist>
+            <datalist id="schools-list">${prof.schools.map(n => `<option value="${escapeHtml(n)}">`).join("")}</datalist>
+            ${prof.names.length ? `<p style="margin:0 0 14px"><a href="#" style="color:var(--m);font-size:0.88rem" onclick="event.preventDefault();clearSavedNames()">🗑️ مسح الأسماء المحفوظة (${prof.names.length})</a></p>` : ""}
+            <div class="grid">
+              <div>
+                <label>المعلم المشرف</label>
+                <input id="f-teacher" list="teachers-list" autocomplete="off" value="${escapeHtml(prof.teacher)}" placeholder="أ/ محمد عبد الرحمن">
+              </div>
+              <div>
+                <label>المدرسة / الكلية</label>
+                <input id="f-school" list="schools-list" autocomplete="off" value="${escapeHtml(prof.school)}" placeholder="مدرسة المتفوقين الثانوية">
+              </div>
+            </div>
+            <label>🛠️ طول البحث — عدد الصفحات</label>
+            <select id="f-pages" required>
+              ${[12,14,16,18,20].map(n => `<option value="${n}"${n === 16 ? " selected" : ""}>${n} صفحة (محتوى) ≈ ${n * 250} كلمة</option>`).join("")}
+            </select>
+            <p class="pages-hint">البحث بيتقسم لصفحات مرقّمة (غلاف + محتوى + مراجع + استمارة)، وعدد الصفحات المختار هو صفحات المحتوى.</p>
+            <label>نقاط إضافية (اختياري)</label>
+            <textarea id="f-extra" rows="2" placeholder="أي محاور محددة تود التركيز عليها..."></textarea>
+            <label style="margin:6px 0 16px;cursor:pointer">
+              <input type="checkbox" id="f-form" value="1" checked>أضف استمارة (جماعية وفردية)
+            </label>
+            <button type="submit" id="gen-btn">ابنِ لي المسودة 🚀</button>
+          </form>
+        </div>
+      `;
+    }
+
+    function buildMemberInputsHtml(count) {
+      const safeCount = Math.max(4, Math.min(5, parseInt(count, 10) || 5));
+      const existingNames = [];
+      const existingSubs = [];
+
+      for (let i = 1; i <= 5; i++) {
+        const nameEl = document.getElementById(`f-student-${i}`);
+        const subEl = document.getElementById(`f-subq-${i}`);
+        if (nameEl) existingNames[i] = nameEl.value;
+        if (subEl) existingSubs[i] = subEl.value;
+      }
+
+      let html = "";
+      for (let i = 1; i <= safeCount; i++) {
+        const nameVal = existingNames[i] !== undefined ? existingNames[i] : ((getProfile().students || [])[i - 1] || "");
+        const subVal = existingSubs[i] !== undefined ? existingSubs[i] : "";
+        html += `
+          <div class="member-box">
+            <input id="f-student-${i}" list="names-list" autocomplete="off" value="${escapeHtml(nameVal)}" placeholder="اسم الطالب ${i}" required>
+            <textarea id="f-subq-${i}" rows="2" placeholder="السؤال الفرعي للطالب ${i} (اختياري، وإلا يُوزّع تلقائيًا)">${escapeHtml(subVal)}</textarea>
+          </div>
+        `;
+      }
+      return html;
+    }
+
+    function renderMemberInputs(count) {
+      const container = document.getElementById("f-members-container");
+      if (!container) return;
+      container.innerHTML = buildMemberInputsHtml(count);
+    }
+
+    function updateTopicPlaceholderBySubject() {
+      const subjectEl = document.getElementById("f-subject");
+      const topicEl = document.getElementById("f-topic");
+      if (!subjectEl || !topicEl) return;
+
+      const placeholders = {
+        "برمجة": "مثال: الأمن السيبراني وتطبيقات الويب، أو الذكاء الاصطناعي والتعلم العميق والتوليدي",
+        "عربي": "مثال: استثمار الأساليب البلاغية والبيانية في الخطاب الإعلامي الرقمي وأثره على الرأي العام والوعي النقدي",
+        "تاريخ": "مثال: موقف بريطانيا وفرنسا من إنهاء امتياز قناة السويس في ضوء سياساتهما الاستعمارية في آسيا وأفريقيا",
+        "إنجليزي": "What Makes a Good Friend, and How Can We Show Real Friendship at School?",
+        "رياضيات": "مثال: تطبيقات النهايات والاشتقاق والتكامل في حل مشكلات المعدلات الزمنية والمساحات والحجوم",
+        "فيزياء": "مثال: قوانين نيوتن والحث الكهرومغناطيسي وتطبيقاتهما في الأجهزة والأنظمة الحديثة",
+        "كيمياء": "مثال: الروابط الكيميائية والاتزان الأيوني والخلايا الجلفانية وتطبيقاتها العملية",
+        "علم نفس": "مثال: أثر العمليات المعرفية والذاكرة والدوافع والتنشئة الاجتماعية في سلوك طلاب المرحلة الثانوية",
+        "لغة فرنسية": "مثال: دور التواصل اللغوي والأنشطة اليومية في بناء العلاقات الإيجابية داخل المدرسة"
+      };
+
+      const subj = subjectEl.value;
+      topicEl.placeholder = placeholders[subj] || "اكتب موضوع أو سؤال البحث هنا...";
+      topicEl.dir = subj === "إنجليزي" ? "ltr" : "rtl";
+      topicEl.style.textAlign = subj === "إنجليزي" ? "left" : "right";
+    }
+
+    function onSubjectChange() {
+      updateTopicPlaceholderBySubject();
+      populateTopicPicker();
+    }
+
+    function populateTopicPicker() {
+      const subjectEl = document.getElementById("f-subject");
+      const pick = document.getElementById("f-topic-pick");
+      if (!subjectEl || !pick) return;
+      const list = TOPIC_BANK[subjectEl.value] || [];
+      let html = list.length
+        ? `<option value="">— اختر موضوعًا من القايمة —</option>`
+        : `<option value="">لا توجد قايمة جاهزة لهذه المادة، اكتب موضوعك بنفسك</option>`;
+      list.forEach((t, i) => { html += `<option value="${i}">${escapeHtml(t.title)}</option>`; });
+      html += `<option value="custom">موضوع آخر (أكتبه بنفسي)</option>`;
+      pick.innerHTML = html;
+    }
+
+    function onTopicPick() {
+      const subjectEl = document.getElementById("f-subject");
+      const pick = document.getElementById("f-topic-pick");
+      const topicEl = document.getElementById("f-topic");
+      const countEl = document.getElementById("f-members-count");
+      if (!subjectEl || !pick || !topicEl || !countEl) return;
+      const list = TOPIC_BANK[subjectEl.value] || [];
+      const t = list[parseInt(pick.value, 10)];
+      if (!t) {
+        if (pick.value === "custom") { topicEl.value = ""; topicEl.focus(); }
+        return;
+      }
+      topicEl.value = t.title;
+      if (t.angles && t.angles.length) {
+        countEl.value = "5";
+        renderMemberInputs(5);
+      }
+      for (let i = 1; i <= 5; i++) {
+        const el = document.getElementById(`f-subq-${i}`);
+        if (el) el.value = (t.angles && t.angles[i - 1]) ? t.angles[i - 1] : "";
+      }
+    }
+
+    function handleGenerateSubmit(e) {
+      e.preventDefault();
+      const u = getCurrentUser();
+      if (!u) return navigate("login");
+
+      const topicVal = document.getElementById("f-topic").value.trim();
+      if (!topicVal) {
+        flashMsg = "يرجى كتابة موضوع أو سؤال البحث أولاً.";
+        render();
+        return;
+      }
+
+      const pagesCount = Math.max(12, Math.min(20, parseInt(document.getElementById("f-pages").value, 10) || 16));
+      const rawWords = pagesCount * 250;
+      const clampedWords = Math.max(3000, Math.min(5000, rawWords));
+      const subject = document.getElementById("f-subject").value;
+      const groupName = document.getElementById("f-group").value.trim() || "مجموعة البحث";
+      const membersCount = Math.max(1, Math.min(8, parseInt(document.getElementById("f-members-count").value, 10) || 5));
+
+      const members = [];
+      for (let i = 1; i <= membersCount; i++) {
+        const nameInput = document.getElementById(`f-student-${i}`);
+        const subInput = document.getElementById(`f-subq-${i}`);
+        const studentName = nameInput && nameInput.value.trim() ? nameInput.value.trim() : `طالب ${i}`;
+        const subQuestion = subInput ? subInput.value.trim() : "";
+        members.push({ name: studentName, subQuestion });
+      }
+
+      const data = {
+        curriculum: "البكالوريا المصرية",
+        subject: subject,
+        topic: topicVal,
+        groupName: groupName,
+        membersCount: membersCount,
+        members: members,
+        students: members.map(m => m.name).join("\n"),
+        teacher: document.getElementById("f-teacher").value.trim(),
+        school: document.getElementById("f-school").value.trim(),
+        words: clampedWords,
+        pages: pagesCount,
+        extra: document.getElementById("f-extra").value.trim(),
+        includeForm: document.getElementById("f-form").checked
+      };
+
+      rememberProfile(data);
+
+      const proj = {
+        id: Date.now(),
+        user_id: u.id,
+        topic: data.topic.slice(0, 120),
+        status: "working",
+        progress: "⏳ جارٍ البدء…",
+        kind: "free",
+        created: new Date().toLocaleString("ar-EG"),
+        data: data,
+        htmlBody: "",
+        rawText: "",
+        isLtr: subject === "إنجليزي"
+      };
+
+      state.projects.unshift(proj);
+      saveState();
+      navigate("project", proj.id);
+    }
+
+    const DEFAULT_ANGLES_AR = [
+      "تحليل المفاهيم والمصطلحات",
+      "آليات العمل والترابط",
+      "التطبيقات والشواهد العملية",
+      "التحديات وسبل التحقق",
+      "الخلاصة والنتائج التطبيقية"
+    ];
+    const DEFAULT_ANGLES_EN = [
+      "Core Concepts and Scope",
+      "Key Mechanisms and Relationships",
+      "Practical Cases and Evidence",
+      "Challenges and Verification",
+      "Future Outlook and Summary"
+    ];
+    const generatingSet = new Set();
+
+    function normalizeMembers(d) {
+      const defs = d.subject === "إنجليزي" ? DEFAULT_ANGLES_EN : DEFAULT_ANGLES_AR;
+      const raw = Array.isArray(d.members) && d.members.length
+        ? d.members
+        : String(d.students || "").split("\n").map(s => s.trim()).filter(Boolean).map(name => ({ name, subQuestion: "" }));
+      return raw.map((m, i) => ({
+        name: m.name,
+        subQuestion: (m.subQuestion && m.subQuestion.trim()) ? m.subQuestion.trim() : defs[i % defs.length]
+      }));
+    }
+
+    function getBookSources(d) {
+      const book = CURRICULUM_BOOKS.find(b => b.subject === d.subject) || CURRICULUM_BOOKS[0];
+      const list = [{ title: book.title, publisher: book.publisher }];
+      if (d.subject === "تاريخ") {
+        list.push({
+          title: "المشروعات البحثية في مادة التاريخ الوطني — الصف الثاني الثانوي (البكالوريا)",
+          publisher: "وزارة التربية والتعليم والتعليم الفني — جمهورية مصر العربية"
+        });
+      }
+      return { book, list };
+    }
+
+    async function apiWrite(payload) {
+      let lastErr = null;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          const r = await fetch("/api/write", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const j = await r.json().catch(() => ({}));
+          if (r.ok && j.text) return j.text;
+          lastErr = new Error(j.error || ("تعذر الاتصال بالسيرفر (" + r.status + ")"));
+          if (r.status === 400 || r.status === 429) break;
+        } catch (e) {
+          lastErr = new Error("تعذر الاتصال بالسيرفر. تأكد إنك فاتح الموقع من خلال السيرفر (node server.js) أو رابط الاستضافة وإن مفتاح GEMINI_API_KEY متظبط.");
+        }
+        await new Promise(res => setTimeout(res, 2500));
+      }
+      throw lastErr || new Error("حصلت مشكلة غير معروفة");
+    }
+
+    function stripLinks(t) {
+      return String(t || "")
+        .replace(/\(?\s*(https?:\/\/|www\.)[^\s)،؛]+\s*\)?/gi, "")
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/gi, "$1")
+        .replace(/[ \t]{2,}/g, " ");
+    }
+
+    function paginate(coverHtml, bodyHtml, refsHtml, formHtml, perPage, isEn) {
+      const pages = [];
+      const tmp = new DOMParser().parseFromString("<div id='r'>" + bodyHtml + "</div>", "text/html").getElementById("r");
+      let cur = [], curW = 0;
+      const flush = () => { if (cur.length) { pages.push(cur.join("")); cur = []; curW = 0; } };
+      const kids = Array.from(tmp.children);
+      kids.forEach((el, idx) => {
+        const w = countWords(el.textContent);
+        const isHead = /^H[1-3]$/.test(el.tagName);
+        const isByline = el.tagName === "P" && el.style && el.style.marginTop === "-6px";
+        if (!isHead && !isByline && el.tagName === "P" && w > perPage * 0.5 && curW + w > perPage * 1.15) {
+          const words = el.textContent.trim().split(/\s+/);
+          let room = Math.max(40, perPage - curW);
+          let start = 0;
+          while (start < words.length) {
+            const chunk = words.slice(start, start + room).join(" ");
+            cur.push("<p>" + escapeHtml(chunk) + "</p>");
+            curW += Math.min(room, words.length - start);
+            start += room;
+            if (start < words.length) { flush(); room = perPage; }
+          }
+          return;
+        }
+        if (isHead && curW > perPage * 0.75) flush();
+        if (!isHead && !isByline && curW > 0 && curW + w > perPage * 1.15) flush();
+        cur.push(el.outerHTML);
+        curW += w + (isHead ? 15 : 0);
+      });
+      flush();
+      const all = [coverHtml, ...pages, refsHtml];
+      if (formHtml) all.push(formHtml);
+      const total = all.length;
+      const label = isEn ? "Page" : "صفحة";
+      const html = '<div class="pages-wrap">' + all.map((h, i) =>
+        `<div class="page" style="page-break-after:always"><span class="page-tag noprint">${label} ${i + 1}/${total}</span><div class="page-body">${h}</div><div class="page-num">— ${i + 1} —</div></div>`
+      ).join("") + "</div>";
+      return { html, pageCount: total };
+    }
+
+    function deduplicateAllTexts(texts) {
+      const seen = new Set();
+      function cleanBlock(block) {
+        const paras = stripLinks(block).split(/\n{2,}/);
+        const keptParas = [];
+        for (const p of paras) {
+          const sents = p.match(/[^.؟!]+[.؟!]?/g) || [p];
+          const keptSents = [];
+          for (const s of sents) {
+            const trimmed = s.trim();
+            if (!trimmed) continue;
+            const norm = trimmed.replace(/[^\w\u0600-\u06FF]/g, "").toLowerCase();
+            if (norm.length < 22 || !seen.has(norm)) {
+              if (norm.length >= 22) seen.add(norm);
+              keptSents.push(trimmed);
+            }
+          }
+          if (keptSents.length) keptParas.push(keptSents.join(" "));
+        }
+        return keptParas.join("\n\n").trim();
+      }
+      return {
+        intro: cleanBlock(texts.intro),
+        sections: texts.sections.map(s => cleanBlock(s)),
+        conclusion: cleanBlock(texts.conclusion)
+      };
+    }
+
+    function textToHtml(txt) {
+      return String(txt || "").split(/\n{2,}/).map(s => s.trim()).filter(Boolean)
+        .map(s => `<p>${escapeHtml(s)}</p>`).join("");
+    }
+
+    function countWords(txt) {
+      return String(txt || "").trim().split(/\s+/).filter(Boolean).length;
+    }
+
+    function assembleDraft(d, rawTexts) {
+      const texts = deduplicateAllTexts(rawTexts);
+      const isEn = d.subject === "إنجليزي";
+      const members = normalizeMembers(d);
+      const groupName = d.groupName || "مجموعة البحث";
+      const src = getBookSources(d).list;
+      const L = isEn
+        ? { curr: "Egyptian Baccalaureate Curriculum", subj: "English Language", group: "Group", members: "members", school: "School / Institution", sup: "Supervised by", roles: "Group Form & Sub-Questions", intro: "Introduction", concl: "Conclusion", by: "Prepared by", refs: "References",
+            formH: "Appendix: Research Evaluation Rubric (Group & Individual)", f1: "Part I: Group Research Assessment", f2: "Part II: Individual Student Contributions",
+            crit: ["Clarity of research thesis and structural coherence", "Reliance on verified curriculum and reference sources", "Academic register, grammar, and overall organization"],
+            lv: ["Excellent", "Very Good", "Good"], cth: "Evaluation Criterion", sn: "Student Name", sr: "Assigned Sub-Question / Role", sg: "Supervisor Signature" }
+        : { curr: d.curriculum, subj: "مادة " + d.subject, group: "المجموعة", members: "عدد الأعضاء", school: "المدرسة / الكلية", sup: "تحت إشراف", roles: "الاستمارة الجماعية وتوزيع الأسئلة الفرعية", intro: "المقدمة", concl: "الخاتمة", by: "إعداد الطالب", refs: "المراجع",
+            formH: "ملحق: استمارة تقييم البحث (جماعية وفردية)", f1: "أولاً: الاستمارة الجماعية للفريق", f2: "ثانياً: الاستمارة الفردية لأدوار الطلاب",
+            crit: ["وضوح الفكرة البحثية وترابط العناصر", "الاعتماد على كتاب المادة ومصادر موثوقة", "سلامة اللغة والتنظيم العام"],
+            lv: ["ممتاز", "جيد جداً", "جيد"], cth: "معيار التقييم", sn: "اسم الطالب", sr: "السؤال الفرعي / الدور في البحث", sg: "توقيع المشرف" };
+
+      const listHtml = members.map(m => `<li>${escapeHtml(m.name)} ← ${escapeHtml(m.subQuestion)}</li>`).join("");
+      const cover = `
+        <div class="cover-box">
+          <p style="margin:0;color:var(--m);font-weight:600">${escapeHtml(L.curr)} — ${escapeHtml(L.subj)}</p>
+          <h1 style="margin:10px 0;font-size:1.7rem">${escapeHtml(d.topic)}</h1>
+          <p style="margin:4px 0"><b>${L.group}:</b> ${escapeHtml(groupName)} (${L.members}: ${members.length})</p>
+          ${d.school ? `<p style="margin:4px 0"><b>${L.school}:</b> ${escapeHtml(d.school)}</p>` : ""}
+          ${d.teacher ? `<p style="margin:4px 0"><b>${L.sup}:</b> ${escapeHtml(d.teacher)}</p>` : ""}
+          <div style="text-align:${isEn ? "left" : "right"};max-width:440px;margin:12px auto 0">
+            <b>${L.roles}:</b>
+            <ul style="margin:4px 0">${listHtml}</ul>
+          </div>
+        </div>`;
+
+      let body = `<h2>${L.intro}</h2>${textToHtml(texts.intro)}`;
+      members.forEach((m, i) => {
+        body += `<h2>${escapeHtml(m.subQuestion)}</h2><p style="color:var(--m);font-size:0.9rem;margin-top:-6px">${L.by}: ${escapeHtml(m.name)}</p>${textToHtml(texts.sections[i])}`;
+      });
+      body += `<h2>${L.concl}</h2>${textToHtml(texts.conclusion)}`;
+
+      const refsHtml = `<h2>${L.refs}</h2><ol>${src.map(s => `<li><b>${escapeHtml(s.title)}</b> — ${escapeHtml(s.publisher)}</li>`).join("")}</ol>`;
+
+      let formHtml = "";
+      let formRaw = "";
+      if (d.includeForm) {
+        formHtml = `
+          <hr style="margin:28px 0;border:0;border-top:1px dashed var(--b)">
+          <h2>${L.formH}</h2>
+          <h3>${L.f1}</h3>
+          <table>
+            <thead><tr><th>${L.cth}</th>${L.lv.map(x => `<th>${x}</th>`).join("")}</tr></thead>
+            <tbody>${L.crit.map(c => `<tr><td>${c}</td><td>☐</td><td>☐</td><td>☐</td></tr>`).join("")}</tbody>
+          </table>
+          <h3>${L.f2}</h3>
+          <table>
+            <thead><tr><th>${L.sn}</th><th>${L.sr}</th><th>${L.sg}</th></tr></thead>
+            <tbody>${members.map(m => `<tr><td>${escapeHtml(m.name)}</td><td>${escapeHtml(m.subQuestion)}</td><td>................</td></tr>`).join("")}</tbody>
+          </table>`;
+        formRaw = `\n\n---\n## ${L.formH}\n### ${L.f1}\n` +
+          L.crit.map(c => `- ${c}: ${L.lv.map(x => `[ ] ${x}`).join("  ")}`).join("\n") +
+          `\n\n### ${L.f2}\n` + members.map(m => `- ${m.name}: ${m.subQuestion} (${L.sg}: ............)`).join("\n") + "\n";
+      }
+
+      const raw = `# ${d.topic}\n${L.curr} | ${L.subj} | ${L.group}: ${groupName} (${members.length})\n` +
+        (d.school ? `${L.school}: ${d.school}\n` : "") +
+        (d.teacher ? `${L.sup}: ${d.teacher}\n` : "") +
+        `${members.map((m, i) => `${i + 1}. ${m.name} ← ${m.subQuestion}`).join("\n")}\n\n` +
+        `## ${L.intro}\n${texts.intro}\n\n` +
+        members.map((m, i) => `## ${m.subQuestion}\n(${L.by}: ${m.name})\n${texts.sections[i]}\n\n`).join("") +
+        `## ${L.concl}\n${texts.conclusion}\n\n` +
+        `## ${L.refs}\n` + src.map((s, i) => `[${i + 1}] ${s.title} — ${s.publisher}`).join("\n") + formRaw;
+
+      const perPage = 250;
+      const pg = paginate(cover, body, refsHtml, formHtml ? formHtml.replace(/<hr[^>]*>/, "") : "", perPage, isEn);
+      return { html: pg.html, raw, isLtr: isEn, pageCount: pg.pageCount };
+    }
+
+    function setProgress(pid, text) {
+      const p = state.projects.find(item => item.id === pid);
+      if (p) { p.progress = text; saveState(); }
+      const el = document.getElementById("prog-text");
+      if (el && currentProjectId === pid) el.textContent = text;
+    }
+
+    async function runGeneration(pid) {
+      if (generatingSet.has(pid)) return;
+      const proj = state.projects.find(item => item.id === pid);
+      if (!proj || proj.status !== "working") return;
+      generatingSet.add(pid);
+      const d = proj.data;
+      try {
+        const members = normalizeMembers(d);
+        const angles = members.map(m => m.subQuestion);
+        const total = Math.max(3000, Math.min(5000, d.pages ? d.pages * 250 : (Number(d.words) || 3800)));
+        const introWords = Math.round(total * 0.10);
+        const conclWords = Math.round(total * 0.10);
+        const secWords = Math.min(1200, Math.max(550, Math.round((total * 0.85) / members.length)));
+        const { book } = getBookSources(d);
+        const base = {
+          subject: d.subject, topic: d.topic, angles,
+          book: book.title, units: book.units.join(" | "), extra: d.extra || "", noLinks: true, citeStyle: "book-names-only"
+        };
+
+        const jobs = [
+          { key: "intro", payload: { ...base, part: "intro", words: introWords } },
+          ...members.map((m, i) => ({ key: "s" + i, payload: { ...base, part: "section", index: i, words: secWords } })),
+          { key: "conclusion", payload: { ...base, part: "conclusion", words: conclWords } }
+        ];
+
+        let done = 0;
+        setProgress(pid, `✍️ جارٍ كتابة البحث عبر Gemini API… (0 من ${jobs.length} أجزاء)`);
+        const results = {};
+        await Promise.all(jobs.map(async job => {
+          results[job.key] = await apiWrite(job.payload);
+          done++;
+          setProgress(pid, `✍️ جارٍ كتابة البحث عبر Gemini API… (${done} من ${jobs.length} أجزاء)`);
+        }));
+
+        const texts = {
+          intro: results.intro,
+          sections: members.map((_, i) => results["s" + i]),
+          conclusion: results.conclusion
+        };
+
+        let out = assembleDraft(d, texts);
+        let actualCount = countWords(out.raw);
+        const minTarget = Math.max(3050, Math.min(4800, total));
+
+        if (actualCount < minTarget) {
+          const deficit = minTarget - actualCount;
+          const perSecExtra = Math.min(600, Math.max(220, Math.ceil(deficit / members.length) + 80));
+          setProgress(pid, `🔍 تدقيق الطول (${actualCount} كلمة) وتعميق التحليل للوصول إلى ${minTarget} كلمة بدون تكرار…`);
+
+          await Promise.all(members.map(async (m, i) => {
+            if (countWords(out.raw) >= minTarget) return;
+            const prevSnippet = String(texts.sections[i] || "").slice(0, 600);
+            const extraText = await apiWrite({
+              ...base,
+              part: "expand",
+              index: i,
+              words: perSecExtra,
+              existingSummary: prevSnippet
+            });
+            if (extraText) {
+              texts.sections[i] = `${texts.sections[i]}\n\n${extraText}`;
+            }
+          }));
+
+          out = assembleDraft(d, texts);
+        }
+
+        proj.htmlBody = out.html;
+        proj.pageCount = out.pageCount;
+        proj.rawText = out.raw;
+        proj.isLtr = out.isLtr;
+        proj.status = "done";
+        proj.progress = "";
+        proj.errorMsg = "";
+      } catch (err) {
+        proj.status = "error";
+        proj.progress = "";
+        proj.errorMsg = (err && err.message) ? err.message : "حصلت مشكلة غير معروفة";
+      } finally {
+        generatingSet.delete(pid);
+        saveState();
+        if (currentRoute === "project" && currentProjectId === pid) render();
+      }
+    }
+
+    function retryProject(pid) {
+      const proj = state.projects.find(item => item.id === pid);
+      if (!proj) return;
+      proj.status = "working";
+      proj.progress = "⏳ جارٍ البدء…";
+      proj.errorMsg = "";
+      saveState();
+      render();
+    }
+
+    function renderProject() {
+      const u = getCurrentUser();
+      if (!u) return renderAuth(false);
+      const proj = state.projects.find(p => p.id === currentProjectId && p.user_id === u.id);
+      if (!proj) {
+        currentRoute = "projects";
+        return renderProjectsList();
+      }
+
+      if (proj.status === "working") {
+        runGeneration(proj.id);
+        return `
+          <div class="hero">
+            <h1>جارٍ إعداد بحثك… ⏳</h1>
+            <p id="prog-text" style="font-weight:800;color:var(--g);font-size:1.1rem">${escapeHtml(proj.progress || "⏳ جارٍ البدء…")}</p>
+            <p>بنكتب لك البحث على أجزاء (مقدمة، وجزء لكل طالب، وخاتمة) بطول 3000 – 5000 كلمة بدون تكرار. متقفلش الصفحة.</p>
+          </div>
+        `;
+      }
+
+      if (proj.status === "error") {
+        return `
+          <div class="card">
+            <h2>حدث خطأ أثناء إعداد البحث 😔</h2>
+            <p>${escapeHtml(proj.errorMsg || "حصلت مشكلة غير معروفة")}</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" onclick="retryProject(${proj.id})">🔄 حاول تاني</button>
+              <a class="btn btn-outline" onclick="navigate('home')">مشروع جديد</a>
+            </div>
+          </div>
+        `;
+      }
+
+      const wordCount = countWords(proj.rawText);
+      const requestedWords = (proj.data && proj.data.words) ? proj.data.words : 3800;
+      const isLtr = proj.isLtr || (proj.data && proj.data.subject === "إنجليزي");
+
+      return `
+        <p class="noprint">📄 عدد الصفحات: <b>${proj.pageCount || "—"}</b> · 📝 عدد الكلمات الفعلي: <b>${wordCount}</b> كلمة (الهدف المطلوب: <b>${requestedWords}</b> كلمة — النطاق المعتمد: 3000 إلى 5000 كلمة بدون تكرار)</p>
+        <div class="ethics-note noprint">
+          <b>📌 تنبيه للمراجعة:</b> راجع هذه المسودة مع معلمك المشرف، وتأكد من أسماء الكتب في المراجع وأضف رقم الصفحة لكل معلومة، وأعد صياغتها بأسلوبك الشخصي قبل التسليم.
+        </div>
+        <div class="paper ${isLtr ? "ltr-doc" : ""}${(proj.htmlBody || "").includes("pages-wrap") ? "" : " card"}" id="paper-content">${proj.htmlBody}</div>
+        <div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+          <button class="btn" onclick="downloadWord(${proj.id})">⬇️ Word</button>
+          <button class="btn" onclick="downloadTxt(${proj.id})">⬇️ TXT</button>
+          <button type="button" id="cp-btn" onclick="copyProjectText(${proj.id})">📋 نسخ المشروع</button>
+          <button type="button" onclick="window.print()">🖨️ طباعة</button>
+          <button type="button" class="btn-outline" onclick="navigate('projects')">📂 مشاريعي</button>
+        </div>
+      `;
+    }
+
+    function downloadWord(pid) {
+      const proj = state.projects.find(p => p.id === pid);
+      if (!proj) return;
+      const isLtr = proj.isLtr || (proj.data && proj.data.subject === "إنجليزي");
+      const dir = isLtr ? "ltr" : "rtl";
+      const docContent = `<html dir="${dir}"><head><meta charset="utf-8"><style>.page{page-break-after:always}.page-tag{display:none}.page-num{text-align:center;color:#666;font-size:10pt}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:6px}</style></head><body style="font-family:Arial,sans-serif;line-height:1.7">${proj.htmlBody}</body></html>`;
+      const blob = new Blob(["\ufeff", docContent], { type: "application/msword;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `research_${pid}.doc`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadTxt(pid) {
+      const proj = state.projects.find(p => p.id === pid);
+      if (!proj) return;
+      const blob = new Blob(["\ufeff", proj.rawText], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `research_${pid}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    async function copyProjectText(pid) {
+      const proj = state.projects.find(p => p.id === pid);
+      const btn = document.getElementById("cp-btn");
+      if (!proj || !btn) return;
+      const textToCopy = String(proj.rawText || "");
+      let copied = false;
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        try {
+          await navigator.clipboard.writeText(textToCopy);
+          copied = true;
+        } catch (e) {
+          copied = false;
+        }
+      }
+
+      if (!copied) {
+        const t = document.createElement("textarea");
+        t.value = textToCopy;
+        t.setAttribute("readonly", "");
+        t.style.position = "fixed";
+        t.style.opacity = "0";
+        document.body.appendChild(t);
+        t.select();
+        try {
+          copied = document.execCommand("copy");
+        } catch (e) {
+          copied = false;
+        }
+        document.body.removeChild(t);
+      }
+
+      const originalLabel = "📋 نسخ المشروع";
+      btn.textContent = copied ? "✅ تم النسخ بنجاح" : "⚠️ تعذر النسخ، استخدم زر TXT";
+      setTimeout(() => {
+        const currentBtn = document.getElementById("cp-btn");
+        if (currentBtn) currentBtn.textContent = originalLabel;
+      }, 2000);
+    }
+
+    function renderProjectsList() {
+      const u = getCurrentUser();
+      if (!u) return renderAuth(false);
+      const rows = state.projects.filter(p => p.user_id === u.id);
+      if (rows.length === 0) {
+        return `
+          <div class="hero"><h1>مشاريعي</h1></div>
+          <div class="card" style="text-align:center">
+            <p>لا توجد مشاريع بعد.</p>
+            <button class="btn" onclick="navigate('home')">ابدأ أول مشروع الآن 🚀</button>
+          </div>
+        `;
+      }
+      return `
+        <div class="hero"><h1>مشاريعي (${rows.length})</h1></div>
+        ${rows.map(r => {
+          const icon = r.status === "working" ? "⏳ " : (r.status === "error" ? "⚠️ " : "📄 ");
+          return `
+            <div class="card proj-item">
+              <div>
+                <a class="proj-link" onclick="navigate('project', ${r.id})">${icon}${escapeHtml(r.topic)}</a>
+                <div style="color:var(--m);font-size:0.85rem">${escapeHtml(r.created)}</div>
+              </div>
+              <button class="btn-outline" style="padding:6px 14px" onclick="navigate('project', ${r.id})">فتح</button>
+            </div>
+          `;
+        }).join("")}
+      `;
+    }
+
+    function render() {
+      renderNavbar();
+      const main = document.getElementById("app-main");
+      if (!main) return;
+      const u = getCurrentUser();
+
+      if (!u && !["login", "register"].includes(currentRoute)) {
+        currentRoute = "register";
+      } else if (u && ["login", "register"].includes(currentRoute)) {
+        currentRoute = "home";
+      }
+
+      let html = "";
+      if (flashMsg) {
+        html += `<div class="msg"><span>${escapeHtml(flashMsg)}</span><span style="cursor:pointer" onclick="flashMsg='';render()">✕</span></div>`;
+      }
+
+      switch (currentRoute) {
+        case "login":
+          html += renderAuth(false);
+          break;
+        case "register":
+          html += renderAuth(true);
+          break;
+        case "books":
+          html += renderBooksCatalog();
+          break;
+        case "project":
+          html += renderProject();
+          break;
+        case "projects":
+          html += renderProjectsList();
+          break;
+        case "home":
+        default:
+          currentRoute = "home";
+          html += renderForm();
+          break;
+      }
+
+      main.innerHTML = html;
+      if (currentRoute === "home") {
+        const countEl = document.getElementById("f-members-count");
+        const countVal = countEl ? parseInt(countEl.value, 10) : 5;
+        const membersContainer = document.getElementById("f-members-container");
+        if (membersContainer && !membersContainer.innerHTML.trim()) {
+          membersContainer.innerHTML = buildMemberInputsHtml(countVal);
+        }
+        updateTopicPlaceholderBySubject();
+        populateTopicPicker();
+      }
+    }
+
+    render();
+    updateTopicPlaceholderBySubject();
+    if (!getCurrentUser() && typeof navigate === "function" && currentRoute !== "register") {
+      navigate("register");
+    }
+  </script>
+</body>
+</html>
